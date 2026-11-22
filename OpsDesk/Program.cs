@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using OpsDesk.Data;
+using OpsDesk.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 

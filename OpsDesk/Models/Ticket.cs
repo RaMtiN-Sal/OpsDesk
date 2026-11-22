@@ -27,7 +27,9 @@ namespace OpsDesk.Models
         public DateTime? ClosedAt { get; set; }
         public DateTime DueAt { get; set; }
         [Timestamp]
-        public byte RowVersion { get; set; }
+        public byte[] RowVersion { get; set; } = [];
+        public ICollection<Comment> Comments { get; set; } = [];
+        public ICollection<TicketHistory> TicketHistories { get; set; } = [];
 
     }
 }
