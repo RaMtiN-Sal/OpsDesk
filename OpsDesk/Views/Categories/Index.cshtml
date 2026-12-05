@@ -1,0 +1,40 @@
+﻿@model List<OpsDesk.Models.Category>
+
+<h1>دسته‌بندی‌ها</h1>
+
+<a asp-action="Create" class="btn btn-primary mb-3">دستهٔ جدید</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>نام</th>
+            <th>وضعیت</th>
+            <th>عملیات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Name</td>
+                <td>@(c.IsActive ? "فعال" : "غیرفعال")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-outline-primary">ویرایش</a>
+
+                    @if (c.IsActive)
+                    {
+                        <form asp-action="Deactivate" asp-route-id="@c.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">غیرفعال‌سازی</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form asp-action="Activate" asp-route-id="@c.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-success">فعال‌سازی</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
