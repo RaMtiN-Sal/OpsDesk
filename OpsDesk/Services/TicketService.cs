@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using OpsDesk.Models;
 
 namespace OpsDesk.Services
@@ -42,7 +43,28 @@ namespace OpsDesk.Services
             await db.SaveChangesAsync();
             return ticket.Id;
 
-
         }
+
+        public async Task<List<Category>> GetActiveCategoriesAsync()
+        {
+            return await db.Categories.AsNoTracking().Where(c => c.IsActive).OrderBy(c => c.Name).ToListAsync();
+        }
+
+        public async Task<List<Ticket>> ListAsync(string userId, bool seesAll)
+        {
+            var query = db.Tickets.AsNoTracking();
+
+            if (!seesAll)
+            {
+                query = query.Where(t => t.CreatedById == userId);
+            }
+
+            return await query.Include(t => t.Category).OrderByDescending(t => t.CreatedAt).ToListAsync();
+        }
+
+
+
+
+
     }
 }

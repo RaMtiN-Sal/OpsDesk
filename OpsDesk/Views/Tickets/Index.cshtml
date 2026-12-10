@@ -1,0 +1,38 @@
+﻿@model List<OpsDesk.Models.Ticket>
+
+<h1>Ticketها</h1>
+
+<a asp-action="Create" class="btn btn-primary mb-3">Ticket جدید</a>
+
+@if (Model.Count == 0)
+{
+    <p>هنوز Ticketی ثبت نشده است.</p>
+}
+else
+{
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>شماره</th>
+                <th>عنوان</th>
+                <th>دسته‌بندی</th>
+                <th>وضعیت</th>
+                <th>اولویت</th>
+                <th>مهلت (UTC)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td>@t.Id</td>
+                    <td>@t.Title</td>
+                    <td>@t.Category.Name</td>
+                    <td>@t.Status</td>
+                    <td>@t.Priority</td>
+                    <td>@t.DueAt.ToString("yyyy-MM-dd HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
