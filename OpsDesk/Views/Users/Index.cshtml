@@ -1,0 +1,55 @@
+﻿@using System.Security.Claims
+@using OpsDesk.Models
+@model List<OpsDesk.Services.UserRow>
+
+@{
+    var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+}
+
+<h1>مدیریت کاربران</h1>
+
+@if (TempData["Success"] is string ok)
+{
+    <div class="alert alert-success">@ok</div>
+}
+@if (TempData["Error"] is string err)
+{
+    <div class="alert alert-danger">@err</div>
+}
+
+<table class="table table-hover align-middle">
+    <thead>
+        <tr>
+            <th>ایمیل</th>
+            <th>نقش فعلی</th>
+            <th>تغییر نقش</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.Email</td>
+                <td>@(u.Role ?? "بدون نقش")</td>
+                <td>
+                    @if (u.Id == currentUserId)
+                    {
+                        <span class="text-muted">حساب خودتان</span>
+                    }
+                    else
+                    {
+                        <form asp-action="SetRole" asp-route-id="@u.Id" method="post" class="d-flex gap-2">
+                            <select name="role" class="form-select form-select-sm">
+                                @foreach (var r in new[] { Roles.Employee, Roles.Technician, Roles.Admin })
+                                {
+                                    <option value="@r" selected="@(u.Role == r)">@r</option>
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-outline-primary">ذخیره</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
